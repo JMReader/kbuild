@@ -1,0 +1,32 @@
+# DESIGN — {{project_name}}
+
+## Dirección visual
+{{visual_direction}}
+
+Referencia curada del cerebro: `references/INDEX.md`.
+
+## Roles de color
+| Rol | Token | Uso | Contraste |
+|---|---|---|---|
+| Fondo | `--color-bg` | Base de página | WCAG AA |
+| Superficie | `--color-surface` | Cards y paneles | WCAG AA |
+| Texto | `--color-text` | Lectura principal | WCAG AA |
+| Acento | `--color-accent` | CTA y foco | WCAG AA |
+| Error | `--color-error` | Errores | WCAG AA |
+
+## Tipografía y grilla
+{{typography_grid}}
+
+## Movimiento y Visual Craft
+{{motion_visual_craft}}
+
+Toda animación respeta `prefers-reduced-motion` y existe fallback sin GPU.
+
+## Estados obligatorios
+Cada componente compartido define y muestra en `/ui`: `default`, `hover/focus`, `loading`, `empty`, `error`.
+
+## Catálogo `/ui`
+La fuente viva de componentes compartidos está en `{{ui_catalog_route}}`. Ningún feature crea controles ad-hoc antes de registrarlos ahí.
+
+## Decisiones descartadas
+{{discarded_decisions}}

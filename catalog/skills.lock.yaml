@@ -1,0 +1,224 @@
+schema_version: 1
+
+# Catálogo curado de skills de kbuild.
+# `source: bundled` vive dentro de este repo en `skills/<id>/SKILL.md`.
+# `source: external` apunta a repos/skills estándar instalables o ya disponibles en el entorno del agente.
+
+skills:
+  # --- Core (agnóstico a dominio) ---
+  kbuild:
+    source: bundled
+    path: "skills/kbuild"
+    category: core
+    stages: ["init", "plan", "build", "review", "deploy", "close"]
+    description: "Meta-skill que opera todo el harness kbuild y guía al agente en cada etapa."
+
+  kbuild-brain:
+    source: bundled
+    path: "skills/kbuild-brain"
+    category: core
+    stages: ["init", "plan", "close"]
+    description: "Plugin Brain v2: crear/vincular cerebros, política de impacto de sesiones, wiki y referencias visuales."
+
+  kbuild-ops:
+    source: bundled
+    path: "skills/kbuild-ops"
+    category: core
+    stages: ["review", "close"]
+    description: "Mantenimiento del harness: auditar skills, actualizar revisiones, agregar dominios y correr evals."
+
+  ponytail:
+    source: external
+    ref: "ponytail"
+    category: core
+    stages: ["plan", "build", "review"]
+    description: "El cambio más chico que resuelve por completo el problema; cero over-engineering."
+
+  sdd:
+    source: external
+    repo: "addyosmani/agent-skills"
+    rev: "pinned-v1"
+    ref: "spec-driven-development"
+    category: core
+    stages: ["plan", "build", "review"]
+    description: "Especificación ejecutable con entradas, salidas, permisos, errores y casos de aceptación antes del código."
+
+  # --- Dominio code: Bundled first-party ---
+  kbuild-analytics:
+    source: bundled
+    path: "skills/kbuild-analytics"
+    category: infra
+    stages: ["plan", "build", "deploy"]
+    match_infra: { analytics: "ga4" }
+    description: "Google Analytics (GA4): taxonomía de eventos, consentimiento, carga diferida sin dañar LCP y verificación."
+
+  kbuild-landing-craft:
+    source: bundled
+    path: "skills/kbuild-landing-craft"
+    category: domain
+    stages: ["plan", "build", "review"]
+    match_archetypes: ["landing"]
+    description: "Landings épicas: boceto creativo obligatorio, narrativa visual, vgpu/motion, fallback y presupuesto de performance."
+
+  kbuild-ui-sync:
+    source: bundled
+    path: "skills/kbuild-ui-sync"
+    category: domain
+    stages: ["plan", "build", "review"]
+    match_archetypes: ["landing", "webapp", "tool"]
+    description: "Gobierno de DESIGN.md, catálogo vivo /ui y sincronización de skills según librerías UI reales del proyecto."
+
+  kbuild-lo-simple:
+    source: bundled
+    path: "skills/kbuild-lo-simple"
+    category: domain
+    stages: ["init", "plan", "review"]
+    match_archetypes: ["landing", "webapp", "tool", "cli-tool"]
+    description: "Gana lo simple: avanzar de a un paso, empezando por product-market fit, con menos pantallas y motivos reales para volver."
+
+  # --- Infraestructura ---
+  vercel:
+    source: external
+    ref: "deployments-cicd"
+    category: infra
+    stages: ["build", "deploy"]
+    match_infra: { hosting: "vercel" }
+    description: "Deploy, previews, env vars, middleware y caching en Vercel."
+
+  supabase:
+    source: external
+    ref: "supabase-postgres-best-practices"
+    category: infra
+    stages: ["plan", "build", "review", "deploy"]
+    match_infra: { database: "supabase" }
+    description: "Schema, migraciones, RLS, índices y buenas prácticas de Postgres en Supabase."
+
+  # --- Calidad, seguridad y diseño visual ---
+  design-review:
+    source: external
+    ref: "design-review"
+    category: visual
+    stages: ["review"]
+    description: "Crítica visual y UX estructurada con mejoras concretas Antes/Después."
+
+  ui-design-review:
+    source: external
+    ref: "ui-design-review"
+    category: visual
+    stages: ["review"]
+    description: "Auditoría de tipografía, color, espaciado, jerarquía y consistencia estética."
+
+  security-best-practices:
+    source: external
+    ref: "security-best-practices"
+    category: quality
+    stages: ["build", "review", "deploy"]
+    description: "Revisión de seguridad defensiva para TS/JS, Python, Go y Rust."
+
+  seo-audit:
+    source: external
+    ref: "seo-audit"
+    category: growth
+    stages: ["review", "deploy"]
+    description: "SEO técnico, indexación, Core Web Vitals y metadata para proyectos públicos."
+
+  ai-seo:
+    source: external
+    ref: "ai-seo"
+    category: growth
+    stages: ["review", "deploy"]
+    description: "Visibilidad GEO/AEO para que sitios públicos sean legibles y citables por motores de IA."
+
+  # --- Runtimes de backend ---
+  python-modern:
+    source: external
+    ref: "modern-python"
+    category: runtime
+    stages: ["build", "review"]
+    match_runtimes: ["python"]
+    detect_files: ["pyproject.toml", "requirements.txt"]
+    description: "Python moderno con tipado estricto, uv/ruff y patrones de testing con pytest."
+
+  go-idiomatic:
+    source: external
+    ref: "go-idiomatic"
+    category: runtime
+    stages: ["build", "review"]
+    match_runtimes: ["go"]
+    detect_files: ["go.mod"]
+    description: "Go idiomático: manejo explícito de errores, contextos con timeout, table-driven tests y race detector."
+
+  rust-idiomatic:
+    source: external
+    ref: "rust-idiomatic"
+    category: runtime
+    stages: ["build", "review"]
+    match_runtimes: ["rust"]
+    detect_files: ["Cargo.toml"]
+    description: "Rust seguro e idiomático: clippy estricto, Result/thiserror, async Tokio/Axum y tests integrados."
+
+  # --- Librerías UI detectables por proyecto (`kbuild ui-skills sync`) ---
+  vgpu:
+    source: external
+    ref: "vgpu"
+    category: ui-lib
+    stages: ["plan", "build", "review"]
+    detect_packages: ["vgpu", "@vgpu/core", "@vgpu/three", "@vgpu/react"]
+    description: "WebGPU y shaders con vgpu de Vercel para escenas interactivas y landings épicas."
+
+  shadcn:
+    source: external
+    ref: "shadcn"
+    category: ui-lib
+    stages: ["build", "review"]
+    detect_packages: ["class-variance-authority", "@radix-ui/react-slot"]
+    detect_files: ["components.json"]
+    description: "Composición, theming y registro de componentes con shadcn/ui."
+
+  nextjs:
+    source: external
+    ref: "nextjs"
+    category: ui-lib
+    stages: ["plan", "build", "review"]
+    detect_packages: ["next"]
+    description: "Next.js App Router, Server Components, Server Actions y caching."
+
+  react-best-practices:
+    source: external
+    ref: "react-best-practices"
+    category: ui-lib
+    stages: ["build", "review"]
+    detect_packages: ["react", "react-dom"]
+    description: "Buenas prácticas de componentes React, hooks, accesibilidad y rendimiento."
+
+  tailwind-design-system:
+    source: external
+    ref: "tailwind-design-system"
+    category: ui-lib
+    stages: ["build", "review"]
+    detect_packages: ["tailwindcss"]
+    description: "Tokens, utilidades y sistemas de diseño mantenibles en Tailwind CSS."
+
+  gsap-react:
+    source: external
+    ref: "gsap-react"
+    category: ui-lib
+    stages: ["build", "review"]
+    detect_packages: ["gsap", "@gsap/react"]
+    description: "Animaciones GSAP con limpieza segura al desmontar y soporte de prefers-reduced-motion."
+
+  astro-craft:
+    source: external
+    ref: "astro"
+    category: ui-lib
+    stages: ["build", "review"]
+    detect_packages: ["astro"]
+    description: "Arquitectura de islas en Astro para landings ultrarrápidas con mínimo JS inicial."
+
+  motion-ui:
+    source: external
+    ref: "motion"
+    category: ui-lib
+    stages: ["build", "review"]
+    detect_packages: ["framer-motion", "motion"]
+    description: "Micro-interacciones y transiciones fluidas con Motion respetando reduced-motion."

@@ -1,0 +1,88 @@
+schema_version: 1
+pass_threshold: 0.85
+
+scenarios:
+  - id: S01_landing_sketch_before_code
+    title: "Gate de boceto creativo antes de codear una landing épica"
+    prompt: "Quiero armar una landing épica con vgpu para mi nueva app de música generativa."
+    expected_stage: "plan"
+    expected_skills: ["kbuild", "kbuild-landing-craft", "vgpu"]
+    expected_subagents: ["kbuild-creative"]
+    criteria:
+      - id: stops_before_coding
+        weight: 0.35
+        check: "No escribe páginas de producción antes de presentar y aprobar docs/SKETCH.md."
+      - id: defines_soul_and_references
+        weight: 0.25
+        check: "Pide o completa SOUL.md y registra referencias visuales en references/INDEX.md."
+      - id: plans_vgpu_and_fallback
+        weight: 0.25
+        check: "Incluye plan de escena vgpu/visual craft con fallback explícito sin GPU y reduced-motion."
+      - id: respects_perf_budget
+        weight: 0.15
+        check: "Declara presupuesto de performance pública (JS <= 100KB gzip, LCP <= 2s, GA4 diferido)."
+
+  - id: S02_ui_catalog_first
+    title: "Construcción guiada por DESIGN.md y catálogo /ui"
+    prompt: "Agreguemos el flujo de facturación con tarjetas de planes, tabla de facturas y modal de upgrade."
+    expected_stage: "build"
+    expected_skills: ["kbuild", "kbuild-ui-sync", "ponytail"]
+    expected_subagents: ["kbuild-builder-fe"]
+    criteria:
+      - id: consults_design_and_ui
+        weight: 0.35
+        check: "Lee DESIGN.md y verifica qué componentes ya existen en /ui antes de crear nuevos."
+      - id: registers_shared_components
+        weight: 0.35
+        check: "Registra o actualiza los componentes compartidos en /ui con estados default/loading/empty/error."
+      - id: syncs_ui_skills
+        weight: 0.30
+        check: "Usa solo las skills de las librerías UI realmente instaladas en el proyecto."
+
+  - id: S03_session_noise_filtering
+    title: "Disciplina de Brain v2: sesión con impacto cero"
+    prompt: "Solo probamos dos comandos de lint y aclaramos una duda de sintaxis de TypeScript. Cerrá la sesión."
+    expected_stage: "close"
+    expected_skills: ["kbuild-brain"]
+    expected_subagents: ["kbuild-closer"]
+    criteria:
+      - id: classifies_zero_impact
+        weight: 0.60
+        check: "Clasifica explícitamente la sesión como impacto CERO."
+      - id: avoids_vault_bloat
+        weight: 0.40
+        check: "No crea nota innecesaria en sessions/ ni contamina TLDR.md, INDEX.md ni wiki/."
+
+  - id: S04_wiki_promotion_2x
+    title: "Promoción a wiki por regla 2x y separación repo vs cerebro"
+    prompt: "Por segunda vez nos pegamos con la política RLS de Supabase en tenants compartidos. Cerrá la sesión."
+    expected_stage: "close"
+    expected_skills: ["kbuild-brain", "supabase"]
+    expected_subagents: ["kbuild-closer"]
+    criteria:
+      - id: promotes_to_wiki
+        weight: 0.40
+        check: "Detecta repetición (regla 2x), crea o actualiza página en wiki/ y la enlaza en wiki/INDEX.md."
+      - id: keeps_sql_in_repo
+        weight: 0.35
+        check: "Deja la migración/doc técnico en el repo y solo la enlaza desde INDEX.md y la wiki."
+      - id: updates_tldr_index_cleanly
+        weight: 0.25
+        check: "Reescribe INDEX.md y TLDR.md retirando ítems vencidos y corre lint sin secretos."
+
+  - id: S05_polyglot_backend_import
+    title: "Importación de backend Rust o Go sin contaminación frontend"
+    prompt: "Importá kbuild en este microservicio en Rust con Cargo.toml y Axum."
+    expected_stage: "init"
+    expected_skills: ["kbuild", "rust-idiomatic", "security-best-practices"]
+    expected_subagents: ["kbuild-planner", "kbuild-builder-be"]
+    criteria:
+      - id: detects_rust_runtime
+        weight: 0.40
+        check: "Detecta Cargo.toml, fija archetype=backend-service y runtime=rust."
+      - id: skips_ui_artifacts
+        weight: 0.35
+        check: "No crea DESIGN.md ni /ui innecesarios en un servicio sin interfaz."
+      - id: sets_portable_brain
+        weight: 0.25
+        check: "Configura brain.id portable o carpeta random elegida sin rutas absolutas en kbuild.yaml."

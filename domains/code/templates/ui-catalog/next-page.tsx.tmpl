@@ -1,0 +1,21 @@
+export const metadata = { robots: { index: false, follow: false } };
+
+const tokens = [
+  ['Fondo', '--color-bg'], ['Superficie', '--color-surface'], ['Texto', '--color-text'], ['Acento', '--color-accent']
+];
+const states = ['default', 'loading', 'empty', 'error'];
+
+export default function UiCatalog() {
+  return <main style={{ padding: 32, fontFamily: 'system-ui' }}>
+    <h1>Catálogo UI — {{project_name}}</h1>
+    <p>Ruta interna de tokens y componentes compartidos.</p>
+    <h2>Tokens</h2>
+    <ul>{tokens.map(([name, token]) => <li key={token}><strong>{name}</strong>: <code>{token}</code></li>)}</ul>
+    <h2>Componentes compartidos</h2>
+    {states.map((state) => <section key={state} style={{ border: '1px solid #999', margin: 12, padding: 12 }}>
+      <h3>{state}</h3>
+      <button disabled={state === 'loading'}>{state === 'empty' ? 'Sin datos' : state === 'error' ? 'Reintentar' : 'Acción'}</button>
+      <p>{state === 'error' ? 'Mensaje de error claro.' : state === 'empty' ? 'Estado vacío explicado.' : 'Estado del componente.'}</p>
+    </section>)}
+  </main>;
+}

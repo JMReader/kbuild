@@ -1,0 +1,43 @@
+{
+  "name": "kbuild-harness",
+  "version": "0.1.0",
+  "type": "module",
+  "bin": {
+    "kbuild": "./dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "domains",
+    "catalog",
+    "skills",
+    "evals",
+    "docs",
+    "README.md",
+    "LICENSE",
+    "SOUL.md",
+    "kbuild.yaml"
+  ],
+  "dependencies": {
+    "yaml": "^2.7.0"
+  },
+  "devDependencies": {
+    "typescript": "~5.8.3",
+    "@types/node": "^22.15.0"
+  },
+  "scripts": {
+    "build": "tsc && chmod +x dist/cli.js",
+    "test": "node --test dist/tests/*.test.js",
+    "kbuild": "node dist/cli.js",
+    "prepare": "npm run build"
+  },
+  "description": "Portable, domain-agnostic AI coding harness (CLI, Brain v2 memory, skills, cycle subagents, and evals) for Devin, Claude Code, Codex, and Orca.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/JMReader/kbuild.git"
+  },
+  "homepage": "https://github.com/JMReader/kbuild#readme"
+}

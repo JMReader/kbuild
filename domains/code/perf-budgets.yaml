@@ -1,0 +1,32 @@
+schema_version: 1
+domain: code
+
+budgets:
+  landing:
+    applies_when: "public_facing == true"
+    initial_js_kb_gzip: 100
+    lcp_ms: 2000
+    cls_max: 0.05
+    inp_ms: 150
+    require_no_js_readable: true
+    require_reduced_motion_fallback: true
+    require_non_gpu_fallback: true
+    analytics_must_be_deferred: true
+
+  webapp:
+    applies_when: "public_facing == true"
+    initial_js_kb_gzip: 180
+    lcp_ms: 2500
+    cls_max: 0.10
+    inp_ms: 200
+    require_no_js_readable: false
+    require_reduced_motion_fallback: true
+    require_client_secret_scan: true
+    analytics_must_be_deferred: true
+
+  backend-service:
+    applies_when: "public_facing == true"
+    read_p95_ms: 250
+    require_explicit_timeouts: true
+    require_server_input_validation: true
+    require_rate_limiting: true

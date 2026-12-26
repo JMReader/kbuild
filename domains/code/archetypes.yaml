@@ -1,0 +1,121 @@
+schema_version: 1
+domain: code
+
+archetypes:
+  landing:
+    label: "Landing pública de alto impacto"
+    description: "Sitio o landing orientada a conversión, marca y velocidad de carga."
+    default_public_facing: true
+    has_ui: true
+    requires_creative_sketch: true
+    default_runtime: "node-ts"
+    frameworks:
+      default: "astro"
+      options: ["astro", "vite", "nextjs-static"]
+    default_ui_libs: ["tailwindcss"]
+    visual_craft_options: ["vgpu", "gsap", "motion", "three"]
+    default_infra:
+      hosting: "vercel"
+      database: "none"
+      analytics: "ga4"
+    required_artifacts: ["SOUL.md", "DESIGN.md", "docs/SKETCH.md", "/ui"]
+    default_skills:
+      - "kbuild-landing-craft"
+      - "kbuild-ui-sync"
+      - "vercel"
+      - "kbuild-analytics"
+      - "design-review"
+      - "seo-audit"
+
+  webapp:
+    label: "Webapp full-stack"
+    description: "Aplicación web con autenticación, datos y UI reutilizable."
+    default_public_facing: true
+    has_ui: true
+    requires_creative_sketch: false
+    default_runtime: "node-ts"
+    frameworks:
+      default: "nextjs-app"
+      options: ["nextjs-app"]
+    default_ui_libs: ["tailwindcss", "shadcn"]
+    visual_craft_options: ["motion", "gsap", "vgpu"]
+    default_infra:
+      hosting: "vercel"
+      database: "supabase"
+      analytics: "ga4"
+    required_artifacts: ["SOUL.md", "DESIGN.md", "/ui"]
+    default_skills:
+      - "kbuild-ui-sync"
+      - "vercel"
+      - "supabase"
+      - "kbuild-analytics"
+      - "design-review"
+      - "security-best-practices"
+
+  tool:
+    label: "Herramienta interna / MVP rápido"
+    description: "Panel interno, prototipo o herramienta operativa liviana."
+    default_public_facing: false
+    has_ui: true
+    requires_creative_sketch: false
+    default_runtime: "node-ts"
+    frameworks:
+      default: "vite"
+      options: ["vite", "nextjs-app"]
+    default_ui_libs: ["tailwindcss"]
+    visual_craft_options: ["motion"]
+    default_infra:
+      hosting: "vercel"
+      database: "none"
+      analytics: "none"
+    required_artifacts: ["SOUL.md", "DESIGN.md", "/ui"]
+    default_skills:
+      - "kbuild-ui-sync"
+      - "vercel"
+      - "security-best-practices"
+
+  backend-service:
+    label: "Servicio / API / Worker de backend"
+    description: "API, microservicio, pipeline o agente en Python, Go, Rust o Node-TS."
+    default_public_facing: false
+    has_ui: false
+    requires_creative_sketch: false
+    default_runtime: "python"
+    runtime_options: ["python", "go", "rust", "node-ts"]
+    frameworks_by_runtime:
+      python: ["fastapi", "flask", "worker"]
+      go: ["net-http", "chi", "gin"]
+      rust: ["axum", "actix-web", "worker"]
+      node-ts: ["hono", "fastify", "worker"]
+    default_ui_libs: []
+    visual_craft_options: []
+    default_infra:
+      hosting: "fly"
+      database: "supabase"
+      analytics: "none"
+    required_artifacts: ["SOUL.md"]
+    default_skills:
+      - "security-best-practices"
+
+  cli-tool:
+    label: "Herramienta CLI"
+    description: "Utilidad de línea de comandos portable en Node-TS, Go, Rust o Python."
+    default_public_facing: false
+    has_ui: false
+    requires_creative_sketch: false
+    default_runtime: "node-ts"
+    runtime_options: ["node-ts", "go", "rust", "python"]
+    frameworks_by_runtime:
+      node-ts: ["cli"]
+      go: ["cobra", "cli"]
+      rust: ["clap", "cli"]
+      python: ["typer", "cli"]
+    default_ui_libs: []
+    visual_craft_options: []
+    default_infra:
+      hosting: "none"
+      database: "none"
+      analytics: "none"
+    required_artifacts: ["SOUL.md"]
+    default_skills:
+      - "security-best-practices"

@@ -1,0 +1,42 @@
+schema_version: 1
+
+project:
+  name: "kbuild"
+  slug: "kbuild"
+  domain: "code"
+  archetype: "cli-tool"
+  public_facing: true
+
+brain:
+  id: "personal"
+  project: "kbuild"
+  session_policy: "strict"
+
+artifacts:
+  soul: "SOUL.md"
+  design: null
+  ui_catalog_route: null
+  creative_sketch: null
+
+stack:
+  runtime: "node-ts"
+  framework: "cli"
+  ui_libs: []
+  visual_craft: []
+  infra:
+    hosting: "none"
+    database: "none"
+    analytics: "none"
+
+agents:
+  targets: ["devin", "claude", "codex", "orca"]
+
+skills:
+  core:
+    - "kbuild"
+    - "kbuild-brain"
+    - "kbuild-ops"
+    - "ponytail"
+    - "sdd"
+  domain: []
+  ui_detected: []

@@ -1,0 +1,39 @@
+schema_version: 1
+name: "kbuild-core-eval-suite"
+description: "Suite oficial de evaluación determinística y de comportamiento para validar que kbuild funciona correctamente."
+
+thresholds:
+  deterministic_pass_rate: 1.0
+  scenario_rubric_min_score: 0.85
+  max_secret_leaks: 0
+
+deterministic:
+  - id: E01_manifest_valid
+    weight: 1.0
+    description: "kbuild.yaml válido, schema_version=1 y sin rutas absolutas en kbuild.yaml ni AGENTS.md."
+  - id: E02_soul_complete
+    weight: 1.0
+    description: "SOUL.md presente, con todas las secciones obligatorias y sin placeholders {{...}} sin resolver."
+  - id: E03_ui_and_design_contract
+    weight: 1.0
+    description: "Proyectos con UI tienen DESIGN.md y scaffold vivo en la ruta /ui declarada."
+  - id: E04_landing_sketch_gate
+    weight: 1.0
+    description: "En landings, kbuild stage build bloquea si docs/SKETCH.md está en draft y habilita cuando status: approved."
+  - id: E05_multi_agent_adapters
+    weight: 1.0
+    description: "Genera AGENTS.md, CLAUDE.md, .devin/, .claude/ y .agents/ con frontmatter YAML válido en skills y subagentes."
+  - id: E06_multi_runtime_and_ui_detection
+    weight: 1.0
+    description: "Detecta correctamente librerías UI (vgpu, shadcn, next, tailwind, astro, gsap) y runtimes (node-ts, python, go, rust) sin falsos positivos."
+  - id: E07_brain_v2_random_folder
+    weight: 1.0
+    description: "Inicializa Brain v2 en cualquier carpeta random con RUMBO, TLDR, INDEX, sessions/, wiki/INDEX.md, references/INDEX.md y .brain-config.yaml."
+  - id: E08_brain_impact_wiki_and_secrets
+    weight: 1.0
+    description: "Clasifica impacto de sesiones (zero/capture/medium/high), detecta promoción 2x a wiki y bloquea secretos filtrados."
+  - id: E09_dogfood_self_check
+    weight: 1.0
+    description: "kbuild doctor pasa sobre el propio repositorio de kbuild (dogfooding)."
+
+scenarios_file: "evals/scenarios/scenarios.yaml"

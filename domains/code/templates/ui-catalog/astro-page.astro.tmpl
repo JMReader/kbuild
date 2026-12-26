@@ -1,0 +1,12 @@
+---
+const tokens = [['Fondo','--color-bg'],['Superficie','--color-surface'],['Texto','--color-text'],['Acento','--color-accent']];
+const states = ['default','loading','empty','error'];
+---
+<html><head><meta name="robots" content="noindex, nofollow" /><title>UI — {{project_name}}</title></head>
+<body style="padding:32px;font-family:system-ui">
+<h1>Catálogo UI — {{project_name}}</h1>
+<h2>Tokens</h2>
+<ul>{tokens.map(([name,token]) => <li><strong>{name}</strong>: <code>{token}</code></li>)}</ul>
+<h2>Componentes compartidos</h2>
+{states.map((state) => <section style="border:1px solid #999;margin:12px;padding:12px"><h3>{state}</h3><button disabled={state==='loading'}>{state==='error'?'Reintentar':'Acción'}</button><p>{state==='empty'?'Estado vacío explicado.':state==='error'?'Mensaje de error claro.':'Estado del componente.'}</p></section>)}
+</body></html>
